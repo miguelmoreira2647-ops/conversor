@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:"Segoe UI", Arial, sans-serif;
+background:#f3f3f3;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+width:360px;
+text-align:center;
+}
+
+h1{
+margin-bottom:20px;
+font-weight:600;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#0078D4;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+button:hover{
+background:#106ebe;
+}
+
+.result{
+margin-top:15px;
+font-size:18px;
+font-weight:500;
+}
+
+.footer{
+margin-top:25px;
+font-size:26px;
+font-family:'Great Vibes', cursive;
+color:#0b2a5b; /* azul escuro */
+letter-spacing:1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Conversor</h1>
+
+<input type="number" id="valor" placeholder="Digite o valor">
+
+<select id="tipo">
+<option value="kg_g">Kg → Gramas</option>
+<option value="g_kg">Gramas → Kg</option>
+<option value="real_dolar">Real → Dólar</option>
+<option value="real_euro">Real → Euro</option>
+<option value="m_cm">Metro → Centímetro</option>
+<option value="cm_m">Centímetro → Metro</option>
+</select>
+
+<button onclick="converter()">Converter</button>
+
+<div class="result" id="resultado"></div>
+
+</div>
+
+<div class="footer">
+Desenvolvido por Miguel Moreira
+</div>
+
+<script>
+
+function converter(){
+
+let valor = document.getElementById("valor").value
+let tipo = document.getElementById("tipo").value
+let resultado = document.getElementById("resultado")
+
+if(valor === ""){
+resultado.innerText="Digite um valor"
+return
+}
+
+if(tipo=="kg_g"){
+resultado.innerText=valor*1000+" g"
+}
+
+if(tipo=="g_kg"){
+resultado.innerText=valor/1000+" kg"
+}
+
+if(tipo=="real_dolar"){
+resultado.innerText=(valor/5).toFixed(2)+" USD"
+}
+
+if(tipo=="real_euro"){
+resultado.innerText=(valor/5.4).toFixed(2)+" EUR"
+}
+
+if(tipo=="m_cm"){
+resultado.innerText=valor*100+" cm"
+}
+
+if(tipo=="cm_m"){
+resultado.innerText=valor/100+" m"
+}
+
+}
+
+</script>
+
+</body>
+</html>
